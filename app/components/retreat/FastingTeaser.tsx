@@ -37,8 +37,8 @@ const TEAR_DELAY = HIKER_DELAY + HIKER_S + 0.15;
 const CRACK_S = 0.55;
 const PULL_S = 1.6;
 const NAV_H = 52;
-// 2026 일정표가 확정되면 true 로 바꾸고 COL_DAYS 를 갱신한다
-const SCHEDULE_PUBLISHED = false;
+// 일정표 공개 여부. false 면 회색 자리표시만 보인다
+const SCHEDULE_PUBLISHED = true;
 const ACCENT = "#e8c983";
 const POSTER_INK = "#2a237a";
 const POSTER_SUB = "#6c62c4";
@@ -120,54 +120,63 @@ const KINDS = {
 
 type Kind = keyof typeof KINDS;
 
-const HOURS = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 1] as const;
+// 30분 단위 슬롯. 24 이상은 다음 날 새벽 (24 = 00:00, 24.5 = 00:30)
+const SLOT = 0.5;
+const DAY_START = 6;
+const DAY_END = 25;
+const SLOTS = Array.from({ length: (DAY_END - DAY_START) / SLOT }, (_, i) => DAY_START + i * SLOT);
 
+// start·span 은 시간 단위 (12.5 = 12:30, span 1.5 = 90분)
 type TableCell = { title: string; sub?: string; span: number; kind: Kind };
 
 const COL_DAYS = [
   {
-    label: "월(12/29)",
+    label: "28일(월)",
     day: "월",
-    date: "12.29",
+    date: "12.28",
+    theme: "개인과 가정",
     cells: new Map<number, TableCell>([
-      [10, { title: "등록", span: 1, kind: "life" }],
-      [11, { title: "개회예배", span: 1, kind: "worship" }],
-      [12, { title: "짐 정리", span: 1, kind: "life" }],
-      [13, { title: "전체특강 1", sub: "김성철 선교사", span: 2, kind: "lecture" }],
-      [15, { title: "휴식 및 광고", span: 1, kind: "life" }],
-      [16, { title: "기도합주회", span: 2, kind: "prayer" }],
-      [18, { title: "휴식 및 기도빙고", span: 1, kind: "prayer" }],
-      [19, { title: "저녁집회", sub: "박성민 목사", span: 2, kind: "worship" }],
-      [21, { title: "세면 및 정비", span: 2, kind: "life" }],
-      [23, { title: "철야 기도회", sub: "박찬수 간사", span: 2, kind: "prayer" }],
-      [1, { title: "취침 개인기도", span: 1, kind: "life" }],
+      [10, { title: "등록 및 짐 정리", span: 1, kind: "life" }],
+      [11, { title: "개회 예배", sub: "최향규 간사", span: 1.5, kind: "worship" }],
+      [12.5, { title: "휴식", span: 0.5, kind: "life" }],
+      [13, { title: "전체 집회 Ⅰ", sub: "서상복 목사", span: 2.5, kind: "worship" }],
+      [15.5, { title: "휴식", span: 0.5, kind: "life" }],
+      [16, { title: "기도 합주회 1", span: 2.5, kind: "prayer" }],
+      [18.5, { title: "휴식", span: 0.5, kind: "life" }],
+      [19, { title: "저녁집회 Ⅰ", sub: "주종훈 목사", span: 3, kind: "worship" }],
+      [22, { title: "순별 기도회", span: 1, kind: "prayer" }],
+      [23, { title: "취침", span: 2, kind: "life" }],
     ]),
   },
   {
-    label: "화(12/30)",
+    label: "29일(화)",
     day: "화",
-    date: "12.30",
+    date: "12.29",
+    theme: "나라와 캠퍼스",
     cells: new Map<number, TableCell>([
-      [9, { title: "QT 및 세면", span: 1, kind: "prayer" }],
-      [10, { title: "전체특강 2", sub: "한정희 사모", span: 2, kind: "lecture" }],
-      [12, { title: "휴식 및 광고", span: 1, kind: "life" }],
-      [13, { title: "자유기도회", sub: "개인기도 · 선기도 · 세계기도", span: 2, kind: "prayer" }],
-      [15, { title: "선택특강", span: 2, kind: "lecture" }],
-      [17, { title: "1차 섭식", span: 2, kind: "meal" }],
-      [19, { title: "저녁집회", sub: "정선원 간사", span: 2, kind: "worship" }],
-      [21, { title: "셀러브레이션", span: 1, kind: "worship" }],
-      [22, { title: "지구 및 캠퍼스모임", span: 1, kind: "life" }],
+      [6, { title: "기상 및 세면", span: 1, kind: "life" }],
+      [7, { title: "새벽 기도", sub: "최승재, 윤성근 간사", span: 1, kind: "prayer" }],
+      [8, { title: "순별 Q.T 및 나눔", span: 1, kind: "prayer" }],
+      [9, { title: "휴식 및 이동", span: 0.5, kind: "life" }],
+      [9.5, { title: "전체 집회 Ⅱ", sub: "박성민 목사", span: 2, kind: "worship" }],
+      [11.5, { title: "SOON OUTDOOR", span: 1, kind: "life" }],
+      [12.5, { title: "기도 합주회 2", span: 2, kind: "prayer" }],
+      [14.5, { title: "선택 특강", sub: "졸업반 모임", span: 2, kind: "lecture" }],
+      [16.5, { title: "1차 섭식", span: 2, kind: "meal" }],
+      [18.5, { title: "저녁집회 Ⅱ", sub: "정선원 간사", span: 3.5, kind: "worship" }],
+      [22, { title: "지구 및 캠퍼스 모임", span: 3, kind: "life" }],
     ]),
   },
   {
-    label: "수(12/31)",
+    label: "30일(수)",
     day: "수",
-    date: "12.31",
+    date: "12.30",
+    theme: "파송",
     cells: new Map<number, TableCell>([
-      [6, { title: "새벽예배", sub: "최승재 간사", span: 1, kind: "worship" }],
-      [7, { title: "2차 섭식", span: 2, kind: "meal" }],
-      [9, { title: "청소 및 짐정리", span: 1, kind: "life" }],
-      [10, { title: "폐회예배", sub: "윤희영 간사", span: 1, kind: "worship" }],
+      [6, { title: "기상 및 세면", span: 1, kind: "life" }],
+      [7, { title: "새벽 기도", sub: "최승재, 윤성근 간사", span: 1, kind: "prayer" }],
+      [8, { title: "2차 섭식", sub: "청소 및 짐 정리", span: 1.5, kind: "meal" }],
+      [9.5, { title: "폐회 예배", sub: "윤희영 간사", span: 1, kind: "worship" }],
     ]),
   },
 ] as const;
@@ -218,14 +227,10 @@ const APPLY_STEPS = [
 
 const MAP_URL = `https://map.naver.com/p/search/${encodeURIComponent("감림산기도원")}`;
 
-function hourLabel(hour: number) {
-  return `${String(hour).padStart(2, "0")}:00`;
-}
-
-function endLabel(start: number, span: number) {
-  const index = HOURS.indexOf(start as (typeof HOURS)[number]);
-  const next = HOURS[index + span];
-  return hourLabel(next ?? (start + span) % 24);
+function timeLabel(t: number) {
+  const h = Math.floor(t);
+  const m = Math.round((t - h) * 60);
+  return `${String(h % 24).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
 function cellEntries(cells: Map<number, TableCell>) {
@@ -234,12 +239,8 @@ function cellEntries(cells: Map<number, TableCell>) {
   return entries;
 }
 
-function isCovered(cells: Map<number, TableCell>, hour: number) {
-  const index = HOURS.indexOf(hour as (typeof HOURS)[number]);
-  return cellEntries(cells).some(([start, cell]) => {
-    const startIndex = HOURS.indexOf(start as (typeof HOURS)[number]);
-    return index > startIndex && index < startIndex + cell.span;
-  });
+function isCovered(cells: Map<number, TableCell>, slot: number) {
+  return cellEntries(cells).some(([start, cell]) => slot > start && slot < start + cell.span);
 }
 
 function kindColor(kind: Kind, alpha = 1) {
@@ -313,9 +314,9 @@ function DayList({ dayIndex }: { dayIndex: number }) {
             style={{ backgroundColor: kindColor(cell.kind) }}
           />
           <div className="w-[74px] shrink-0 pt-0.5 text-[13px] tabular-nums leading-5 text-white/60">
-            {hourLabel(start)}
+            {timeLabel(start)}
             <span className="block text-[11px] text-white/30">
-              ~ {endLabel(start, cell.span)}
+              ~ {timeLabel(start + cell.span)}
             </span>
           </div>
           <div className="min-w-0 flex-1">
@@ -357,30 +358,45 @@ function TimeGrid({ compact = false, muted = false }: { compact?: boolean; muted
               } ${compact ? "py-1.5 text-[11px]" : "py-2.5 tracking-[0.06em]"}`}
             >
               {muted ? `${i + 1}일차` : col.label}
+              {muted ? null : (
+                <span
+                  className={`mt-0.5 block font-sans text-white/45 ${
+                    compact ? "text-[9px]" : "text-[11px] tracking-normal"
+                  }`}
+                >
+                  {col.theme}
+                </span>
+              )}
             </th>
           ))}
         </tr>
       </thead>
       <tbody>
-        {HOURS.map((hour) => (
-          <tr key={hour} className={compact ? "h-7" : "h-10"}>
-            <th
-              className={`text-right align-top font-normal tabular-nums text-white/35 ${
-                compact ? "pr-1 text-[9.5px]" : "pr-2 text-[12px]"
-              }`}
-            >
-              {compact ? String(hour).padStart(2, "0") : hourLabel(hour)}
-            </th>
+        {SLOTS.map((slot) => (
+          <tr key={slot} className={compact ? "h-3.5" : "h-5"}>
+            {Number.isInteger(slot) ? (
+              <th
+                rowSpan={2}
+                className={`text-right align-top font-normal tabular-nums text-white/35 ${
+                  compact ? "pr-1 text-[9.5px]" : "pr-2 text-[12px]"
+                }`}
+              >
+                {compact ? String(slot % 24).padStart(2, "0") : timeLabel(slot)}
+              </th>
+            ) : null}
             {COL_DAYS.map((col) => {
-              if (isCovered(col.cells, hour)) return null;
-              const cell = col.cells.get(hour);
+              if (isCovered(col.cells, slot)) return null;
+              const cell = col.cells.get(slot);
               if (!cell) return <td key={col.label} />;
+              const short = cell.span <= SLOT;
               return (
                 <td
                   key={col.label}
-                  rowSpan={cell.span}
+                  rowSpan={cell.span / SLOT}
                   className={`border-l-2 align-middle ${
-                    compact ? "rounded-md px-1 py-1" : "rounded-lg px-2 py-1.5"
+                    compact
+                      ? `rounded-md px-1 ${short ? "py-0" : "py-1"}`
+                      : `rounded-lg px-2 ${short ? "py-0.5" : "py-1.5"}`
                   }`}
                   style={{
                     borderColor: color(cell.kind),
@@ -985,6 +1001,7 @@ export default function FastingTeaser() {
                               <span className="text-[14px] font-medium">
                                 {col.date} ({col.day})
                               </span>
+                              <span className="block text-[10px] opacity-60">{col.theme}</span>
                             </button>
                           );
                         })}

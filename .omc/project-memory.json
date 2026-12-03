@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1795608603038,
+  "lastScanned": 1796325914510,
   "projectRoot": "/Users/kimgarden/dev/main",
   "techStack": {
     "languages": [
@@ -92,7 +92,7 @@
       "path": "api",
       "purpose": "API routes",
       "fileCount": 2,
-      "lastAccessed": 1795608603027,
+      "lastAccessed": 1796325914504,
       "keyFiles": [
         "posts.ts",
         "supabase.ts"
@@ -102,7 +102,7 @@
       "path": "app",
       "purpose": "Application code",
       "fileCount": 4,
-      "lastAccessed": 1795608603028,
+      "lastAccessed": 1796325914505,
       "keyFiles": [
         "favicon.png",
         "globals.css",
@@ -113,7 +113,7 @@
       "path": "components",
       "purpose": "UI components",
       "fileCount": 1,
-      "lastAccessed": 1795608603029,
+      "lastAccessed": 1796325914505,
       "keyFiles": [
         "SessionProvider.tsx"
       ]
@@ -122,7 +122,7 @@
       "path": "lib",
       "purpose": "Library code",
       "fileCount": 2,
-      "lastAccessed": 1795608603029,
+      "lastAccessed": 1796325914506,
       "keyFiles": [
         "gtag.ts",
         "utils.ts"
@@ -132,7 +132,7 @@
       "path": "public",
       "purpose": "Public files",
       "fileCount": 26,
-      "lastAccessed": 1795608603029,
+      "lastAccessed": 1796325914506,
       "keyFiles": [
         "2025Next.png",
         "2025_scposter.jpg",
@@ -145,7 +145,7 @@
       "path": "scripts",
       "purpose": "Build/utility scripts",
       "fileCount": 1,
-      "lastAccessed": 1795608603031,
+      "lastAccessed": 1796325914506,
       "keyFiles": [
         "bake-fasting-hero.py"
       ]
@@ -154,7 +154,7 @@
       "path": "shared",
       "purpose": null,
       "fileCount": 3,
-      "lastAccessed": 1795608603032,
+      "lastAccessed": 1796325914506,
       "keyFiles": [
         "supabase.d.ts",
         "supabase.local.ts"
@@ -164,7 +164,7 @@
       "path": "stories",
       "purpose": null,
       "fileCount": 10,
-      "lastAccessed": 1795608603034,
+      "lastAccessed": 1796325914507,
       "keyFiles": [
         "Button.stories.ts",
         "Button.tsx",
@@ -177,14 +177,14 @@
       "path": "supabase",
       "purpose": null,
       "fileCount": 0,
-      "lastAccessed": 1795608603035,
+      "lastAccessed": 1796325914507,
       "keyFiles": []
     },
     "types": {
       "path": "types",
       "purpose": "Type definitions",
       "fileCount": 1,
-      "lastAccessed": 1795608603035,
+      "lastAccessed": 1796325914507,
       "keyFiles": [
         "react-tournament-brackets.d.ts"
       ]
@@ -193,21 +193,21 @@
       "path": "utils",
       "purpose": "Utility functions",
       "fileCount": 0,
-      "lastAccessed": 1795608603035,
+      "lastAccessed": 1796325914507,
       "keyFiles": []
     },
     "app/api": {
       "path": "app/api",
       "purpose": "API routes",
       "fileCount": 0,
-      "lastAccessed": 1795608603036,
+      "lastAccessed": 1796325914507,
       "keyFiles": []
     },
     "app/components": {
       "path": "app/components",
       "purpose": "UI components",
       "fileCount": 17,
-      "lastAccessed": 1795608603037,
+      "lastAccessed": 1796325914508,
       "keyFiles": [
         "Accordion.tsx",
         "AnnouncementSection.tsx",
@@ -218,7 +218,7 @@
       "path": "app/types",
       "purpose": "Type definitions",
       "fileCount": 2,
-      "lastAccessed": 1795608603037,
+      "lastAccessed": 1796325914508,
       "keyFiles": [
         "global.d.ts",
         "worship.d.ts"
@@ -228,7 +228,7 @@
       "path": "stories/assets",
       "purpose": "Static assets",
       "fileCount": 16,
-      "lastAccessed": 1795608603038,
+      "lastAccessed": 1796325914508,
       "keyFiles": [
         "accessibility.png",
         "accessibility.svg",
@@ -239,7 +239,7 @@
       "path": "supabase/migrations",
       "purpose": "Database migrations",
       "fileCount": 7,
-      "lastAccessed": 1795608603038,
+      "lastAccessed": 1796325914509,
       "keyFiles": [
         "20260904000000_chapel_summary_jobs.sql",
         "20260904010000_chapel_prayer_topics.sql",
@@ -247,181 +247,6 @@
       ]
     }
   },
-  "hotPaths": [
-    {
-      "path": "app/components/retreat/FastingTeaser.tsx",
-      "accessCount": 23,
-      "lastAccessed": 1793900416088,
-      "type": "file"
-    },
-    {
-      "path": "lib/interpretation/useTtsPipeline.ts",
-      "accessCount": 2,
-      "lastAccessed": 1790840839364,
-      "type": "file"
-    },
-    {
-      "path": "lib/interpretation/speechSegmenter.ts",
-      "accessCount": 2,
-      "lastAccessed": 1790841256173,
-      "type": "file"
-    },
-    {
-      "path": "app/components/MainCarousel.tsx",
-      "accessCount": 2,
-      "lastAccessed": 1791883967369,
-      "type": "file"
-    },
-    {
-      "path": "lib/admin/adminAuth.ts",
-      "accessCount": 2,
-      "lastAccessed": 1792061086211,
-      "type": "file"
-    },
-    {
-      "path": "app/(pages)/admin-dashboard/table-config.ts",
-      "accessCount": 2,
-      "lastAccessed": 1792332397617,
-      "type": "file"
-    },
-    {
-      "path": "app/api/interpretation/tts/route.ts",
-      "accessCount": 1,
-      "lastAccessed": 1790773196019,
-      "type": "file"
-    },
-    {
-      "path": "lib/interpretation/ttsTypes.ts",
-      "accessCount": 1,
-      "lastAccessed": 1790773197127,
-      "type": "file"
-    },
-    {
-      "path": "lib/interpretation/ttsPlayer.ts",
-      "accessCount": 1,
-      "lastAccessed": 1790773197363,
-      "type": "file"
-    },
-    {
-      "path": "app/api/interpretation/sessions/[id]/refine/route.ts",
-      "accessCount": 1,
-      "lastAccessed": 1790773201216,
-      "type": "file"
-    },
-    {
-      "path": "lib/interpretation/refineContext.ts",
-      "accessCount": 1,
-      "lastAccessed": 1790773201717,
-      "type": "file"
-    },
-    {
-      "path": "lib/interpretation/types.ts",
-      "accessCount": 1,
-      "lastAccessed": 1790773202063,
-      "type": "file"
-    },
-    {
-      "path": "app/components/admin-dashboard/interpretation/TtsOutputPanel.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1790773205373,
-      "type": "file"
-    },
-    {
-      "path": "app/components/admin-dashboard/interpretation/AudioSourceController.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1790773205480,
-      "type": "file"
-    },
-    {
-      "path": "lib/interpretation/audioProcessing.ts",
-      "accessCount": 1,
-      "lastAccessed": 1790773205898,
-      "type": "file"
-    },
-    {
-      "path": "app/components/admin-dashboard/interpretation/LiveConsole.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1790773593224,
-      "type": "file"
-    },
-    {
-      "path": "lib/interpretation/history.ts",
-      "accessCount": 1,
-      "lastAccessed": 1790840167404,
-      "type": "file"
-    },
-    {
-      "path": "lib/interpretation/segmentOrderer.ts",
-      "accessCount": 1,
-      "lastAccessed": 1790840835466,
-      "type": "file"
-    },
-    {
-      "path": "app/api/admin/table-policy.ts",
-      "accessCount": 1,
-      "lastAccessed": 1792057467718,
-      "type": "file"
-    },
-    {
-      "path": "app/api/admin/route.ts",
-      "accessCount": 1,
-      "lastAccessed": 1792057510246,
-      "type": "file"
-    },
-    {
-      "path": "supabase/migrations/20261015000000_protect_user_info_is_admin.sql",
-      "accessCount": 1,
-      "lastAccessed": 1792059155021,
-      "type": "file"
-    },
-    {
-      "path": "supabase/migrations/20261016000000_tighten_admin_table_rls.sql",
-      "accessCount": 1,
-      "lastAccessed": 1792130694289,
-      "type": "file"
-    },
-    {
-      "path": "supabase/migrations/20261016000000_protect_profiles_role.sql",
-      "accessCount": 1,
-      "lastAccessed": 1792130857589,
-      "type": "file"
-    },
-    {
-      "path": "supabase/migrations/20261016010000_tighten_admin_table_rls.sql",
-      "accessCount": 1,
-      "lastAccessed": 1792130862339,
-      "type": "file"
-    },
-    {
-      "path": "supabase/migrations/20261018000000_user_info_select_own.sql",
-      "accessCount": 1,
-      "lastAccessed": 1792329977742,
-      "type": "file"
-    },
-    {
-      "path": "supabase/migrations/20261018010000_chapel_retreat_venue.sql",
-      "accessCount": 1,
-      "lastAccessed": 1792332397243,
-      "type": "file"
-    },
-    {
-      "path": "scripts/bake-fasting-hero.py",
-      "accessCount": 1,
-      "lastAccessed": 1793264301308,
-      "type": "file"
-    },
-    {
-      "path": "lib/attendance/types.ts",
-      "accessCount": 1,
-      "lastAccessed": 1795609137010,
-      "type": "file"
-    },
-    {
-      "path": "lib/interpretation/constants.ts",
-      "accessCount": 1,
-      "lastAccessed": 1795672327476,
-      "type": "file"
-    }
-  ],
+  "hotPaths": [],
   "userDirectives": []
 }
